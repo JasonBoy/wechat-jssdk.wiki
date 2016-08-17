@@ -3,6 +3,7 @@ Welcome to the wechat-jssdk API wiki!
 ```javascript
 //get your wechat info from wechat dashboard
 var wechatInfo = {
+  "wechatRedirectUrl": "http://yourdomain.com/wechat/oauth-callback",
   "wechatToken": "aaa",
   "appId": "bbb",
   "appSecret": "ccc"
@@ -27,11 +28,26 @@ Call api: `wx.jssdk.fun()`
 - `createNewSignature`, [url {string}, callback {function}, force {boolean}], create a new signature now.
 - `getTokenFromCache`, [url {string}], just get url signature from cache.
 
-> Usually `getSignatureByURL` and `createNewSignature` are the only two apis you need to call.
+> Usually `getSignatureByURL` is the only two apis you need to call.
 
 ###OAuth APIs  
 Call api: `wx.oauth.fun()`
 
 - `getUserBaseInfo`, [code {string}, callback {function}], get wechat user base info, `code` param is included in the wechat redirect url.
-- `getUserInfo`, [code {string}, callback {function}], get wechat user info, including nickname, openid, avatar, etc...
-- `getOAuthAccessToken`, [code {string}, callback {function}], get oauth access token, you need to get this info before `getUserInfo`.
+- `getUserInfo`, [code {string}, callback {function}, forceTokenUpdate {boolean}, returnToken {boolean}], get wechat user info, including nickname, openid, avatar, etc..., if forceTokenUpdate is true, it will get the token from wechat server first, if return Token is true, the result of the token api will be merged with the user profile, and returned together
+- `getUserInfoByOptions`, [options {object}], same as above, instead, put all the options inside one object:   
+  ```
+   {
+     code: '',
+     returnToken: false,
+     force: false,
+     callback: function(){}
+   }
+  ``` 
+
+- `getOAuthAccessToken`, [code {string}, callback {function}], get OAuth access token.
+- `isAccessTokenValid`, [callback {function}], check if the cached token is expired.
+- `getCachedTokenInfo`, return cached access_token, refresh_token info, etc...
+- `refreshAccessToken`, [callback {function}], refresh the access token manually
+
+> Usually `getUserBaseInfo`, `getUserInfo`, `getUserInfoByOptions` are the only apis you need
