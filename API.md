@@ -1,4 +1,6 @@
-Welcome to the wechat-jssdk API wiki!
+Welcome to the wechat-jssdk API wiki!  
+> For v2.x, pls use the promise style instead of the callback!!!
+
 ###Initialize
 ```javascript
 //get your wechat info from wechat dashboard
