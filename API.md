@@ -34,7 +34,7 @@ Call api: `wx.jssdk.fun(params...).then(resolveFn, rejectFn)`
 > Usually `getSignatureByURL` is the only api you need to call.
 
 ###OAuth APIs  
-Call api: `wx.oauth.fun()`
+Call api: `wx.oauth.fun(params...).then(resolveFn, rejectFn)`
 
 - `generateOauthUrl`, [customUrl {string}, isBaseUrl {boolean}], customize your own callback url, `isBaseUrl` to indicate the `scope` option in original wechat api.
 - `getUserBaseInfo`, [code {string}], get wechat user base info, `code` param is included in the wechat redirect url.
