@@ -1,5 +1,5 @@
 Welcome to the wechat-jssdk API wiki!  
-> For v2.x, pls use the promise style instead of the callback!!!
+> For v2.x, checkout the [API-2.x](https://github.com/JasonBoy/wechat-jssdk/wiki/API)
 
 ###Initialize
 ```javascript
