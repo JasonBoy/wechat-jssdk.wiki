@@ -1,4 +1,5 @@
 Welcome to the wechat-jssdk wiki!
 
-- [APIs](https://github.com/JasonBoy/wechat-jssdk/wiki/API)
 - [中文使用文档](https://github.com/JasonBoy/wechat-jssdk/wiki/%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
+- [APIs](https://github.com/JasonBoy/wechat-jssdk/wiki/API)
+- [API-v1.x(Deprecated)](https://github.com/JasonBoy/wechat-jssdk/wiki/API-v1.x)
