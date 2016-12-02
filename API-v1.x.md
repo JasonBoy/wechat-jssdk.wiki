@@ -1,5 +1,5 @@
 Welcome to the wechat-jssdk API wiki!  
-> For v2.x, checkout the [API-2.x](https://github.com/JasonBoy/wechat-jssdk/wiki/API)
+> For v2.x, checkout the [API-2.x](https://github.com/JasonBoy/wechat-jssdk/wiki/API-v2.x)
 
 ###Initialize
 ```javascript
