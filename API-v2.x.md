@@ -37,6 +37,7 @@ Call api: `wx.jssdk.fun(params...).then(resolveFn, rejectFn)`
 Call api: `wx.oauth.fun(params...).then(resolveFn, rejectFn)`
 
 - `generateOauthUrl`, [customUrl {string}, isBaseUrl {boolean}], customize your own callback url, `isBaseUrl` to indicate the `scope` option in original wechat api.
+- `generateOauthUrlByScope`, [customUrl {string}, scope {string}], customize your own callback url, pass your custom  `scope` option to original wechat api.
 - `getUserBaseInfo`, [code {string}], get wechat user base info, `code` param is included in the wechat redirect url.
 - `getUserInfo`, [code {string}, forceTokenUpdate {boolean}, returnToken {boolean}], get wechat user info, including nickname, openid, avatar, etc..., if forceTokenUpdate is true, it will get the token from wechat server first, if return Token is true, the result of the token api will be merged with the user profile, and be returned together
 - `getUserInfoByOptions`, [options {object}], same as above, instead, put all the options inside one object:   
