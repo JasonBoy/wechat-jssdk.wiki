@@ -93,6 +93,8 @@ class CustomStore extends Store {
           .then((sig) => {
             if(!_.isEmpty(sig)) {
               debug('got signature from db');
+              //store it in memory, so that it can be retrieved from memory directly next time
+              //without getting it from redis again
               this.store.urls[url] = sig;
             }
             return Promise.resolve(sig);
