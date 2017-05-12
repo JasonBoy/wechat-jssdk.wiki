@@ -1,4 +1,4 @@
-Store provides a better way and apis to store your jssdk signatures and oauth tokens to anywhere want, e.g memory, file, db..., with the help of Store, you don't need to get token, jsapi_ticket... from wechat server every single time, which is limited by wechat server, so we need to cache them on our application.   
+Store provides a better way and apis to store your jssdk signatures and oauth tokens, etc... to anywhere you want, e.g memory, file, database..., with the help of Store, you don't need to get token, jsapi_ticket... from wechat server every single time, which is limited by wechat server, so we need to cache them on our application.   
 Store can also automatically refresh the token if the target token or ticket was expired, but also provides a way to manually refresh the token used together with `JSSDK` and `OAuth`.
 
 ## Built in Stores
