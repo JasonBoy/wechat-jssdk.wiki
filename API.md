@@ -76,7 +76,7 @@ The default `wx.oauth.snsUserInfoUrl`(scope: `snsapi_userinfo`) and `wx.oauth.sn
 - *static getter* `COUPON_TYPE`, CASH, NO_CASH.
 - *static func* `fenToYuan`, [input {Number|string}] convert fen to RMB yuan, e.g: 1000(fen) -> 10(yuan)
 - *static func* `yuanToFen`, [input {Number|string}] convert RMB to fen, e.g: 10.123(yuan) -> 1012(fen), wechat api only support fen unit, without any decimal.
-- *static func* `formatCurrency`, [input {Number|string}], format RMB yuan to number with only 2 decimals(fen), e.g: RMB yuan, 10.123 => 10.12, 10 => 10.00, 10.456 => 10.45.
+- *static func* `formatCurrency`, [input {Number|string}], format RMB yuan to number with only 2 decimals(fen), e.g: RMB yuan, 10.123 => 10.12, 10 => 10.00, 10.456 => 10.46.
 - `generateGeneralPaymentSignature`, [params {object}, signType {string=}], General payment sign generator.
 - `generateChooseWXPayInfo`, [prepayId {string}], Generate paySign info for jssdk to invoke wechat payment `chooseWXPay()`.
 - `simpleTradeNo`, Generate simple trade id: `out_trade_no`, e.g: '20180322171316ZFV883T353'.
