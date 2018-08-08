@@ -97,6 +97,7 @@ The default `wx.oauth.snsUserInfoUrl`(scope: `snsapi_userinfo`) and `wx.oauth.sn
     //resolved with download stream,
     //can be piped to other writable stream, e.g: result.data.pipe(fs.createWritableStream('./bill.txt'))
     data: Stream,
+    body: String, //response body text
     //sign info from response header
     digest: 'SHA=ec45d7c24492dcd62d92472b0f2816c8d9a2d773',
   }
