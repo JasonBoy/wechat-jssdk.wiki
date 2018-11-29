@@ -1,4 +1,4 @@
-Welcome to the wechat-jssdk API wiki for V3!  
+Welcome to the wechat-jssdk API wiki for V3+!  
 
 ## Initialize
 ```javascript
@@ -56,7 +56,7 @@ The default `wx.oauth.snsUserInfoUrl`(scope: `snsapi_userinfo`) and `wx.oauth.sn
 - `getUserBaseInfo`, [code {string}, key {string}], get wechat user base info, `code` param is included in the wechat redirect url.
 - `oauth.store`, the Store instance for the current oauth instance.
 
-## Card APIs
+## Card APIs(v3.1+)
 
 - @constructor `WeChat.Card`, use `new Card(options)` to instantiate Card instance, which is automatically called when you do `new WeChat(options)` above if `card` option is enabled.
 - *static getter* `CODE_TYPE`, qr code, bar code, text, e.g: `wx.card.CODE_TYPE.CODE_TYPE_QRCODE`.
@@ -65,7 +65,7 @@ The default `wx.oauth.snsUserInfoUrl`(scope: `snsapi_userinfo`) and `wx.oauth.sn
 - `getCardExt`, [cardId {string}, code {string=}, openid {string=}, fixed_begintimestamp {string=}, outer_str {string=}], generate cardExt when `addCard`.
 - `decryptCardCode`, [encryptedCode {string}], decrypt the encrypted card code when choose card for later use.
 
-## Payment APIs
+## Payment APIs(v3.1+)
 
 - @constructor `WeChat.Payment`, use `new Payment(options)` to instantiate Payment instance, which is automatically called when you do `new WeChat(options)` above if `payment` option is enabled.
 - *static getter* `DOWNLOAD_BILL_TYPE`, e.g: `wx.payment.DOWNLOAD_BILL_TYPE.SUCCESS`.
@@ -108,3 +108,10 @@ The default `wx.oauth.snsUserInfoUrl`(scope: `snsapi_userinfo`) and `wx.oauth.sn
 - `queryComments`, [beginTime {date_in `yyyyMMddHHmmss`}, endTime, offset {int=}, limit {int=}], batch query user comments.
 
 > ⚠️WARN: Payment is really a complex process, pls make sure to test all cases from wechat in sandbox env set `paymentSandBox: true`.
+
+## Mini Program(v4+)
+
+- @constructor `const {MiniProgram} = require('wechat-jssdk')`.
+- `getSession`, [`code` {string=}, `key` {string=openid}], get mini program session_key with code.
+- `decryptData`, [`encryptedData` {string}, `iv` {string=}, `sessionKey` {string}, Decrypt data from mini program, like the authed phone data after user permits the auth.
+- `genSignature`, [`rawDataString` {string}, `sessionKey` {string}], generate signature to compare with the one provided by wechat.
