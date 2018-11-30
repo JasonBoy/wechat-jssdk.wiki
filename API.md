@@ -112,6 +112,6 @@ The default `wx.oauth.snsUserInfoUrl`(scope: `snsapi_userinfo`) and `wx.oauth.sn
 ## Mini Program(v4+)
 
 - @constructor `const {MiniProgram} = require('wechat-jssdk')`.
-- `getSession`, [`code` {string=}, `key` {string=openid}], get mini program session_key with code.
-- `decryptData`, [`encryptedData` {string}, `iv` {string=}, `sessionKey` {string}, Decrypt data from mini program, like the authed phone data after user permits the auth.
+- `getSession`, [`code` {string}, `key` {string=openid}], get mini program session_key with code.
+- `decryptData`, [`encryptedData` {string}, `iv` {string}, `sessionKey` {string}, Decrypt data from mini program, like the authed phone data after user permits the auth.
 - `genSignature`, [`rawDataString` {string}, `sessionKey` {string}], generate signature to compare with the one provided by wechat.
