@@ -1,4 +1,4 @@
-Welcome to the wechat-jssdk API wiki for V3+!  
+Welcome to the wechat-jssdk API wiki for NodeJS!  
 
 ## Initialize
 ```javascript
@@ -17,9 +17,14 @@ const wechatInfo = {
   paymentCertificatePfx: fs.readFileSync(path.join(process.cwd(), 'cert/apiclient_cert.p12')),
   //default payment notify url
   paymentNotifyUrl: `http://your.domain.com/api/wechat/payment/`,
+  miniProgram: {
+    "appId": "mp_appid",
+    "appSecret": "mp_app_secret",
+  }
 }
-const WeChat = require('wechat-jssdk');
-const wx = new WeChat(wechatInfo);
+//composed/simplified one with all sub modules included
+const {Wechat} = require('wechat-jssdk');
+const wx = new Wechat(wechatInfo);
 ```
 
 ## JSSDK APIs
@@ -27,29 +32,27 @@ const wx = new WeChat(wechatInfo);
 Default Api usage: `wx.jssdk.fun(params...).then(resolveFn, rejectFn)`, the `wx.jssdk` is a reference to `new JSSDK(options)` instance internally,    
 Instantiate your own JSSDK instance: 
 ```javascript
-const JSSDK = WeChat.JSSDK;
+const {JSSDK} = require('wechat-jssdk');
 const jssdk = new JSSDK(wechatInfo);
 jssdk.fun(params...).then(resolveFn, rejectFn);
 ```
 
-- @constructor `WeChat.JSSDK`, use `new JSSDK(options)` to instantiate JSSDK instance, which is automatically called when you do `new WeChat(options)` above.
+- @constructor `JSSDK`, use `new JSSDK(options)` to instantiate JSSDK instance, which is automatically called when you do `new WeChat(options)` above.
 - `verifySignature`, [query {object}], JSON object containing all the verification properties, including: `timestamp`, `nonce`, to generate the signature to compare with `query.signature`, you need to call this api when you first input the wechat config in wechat dashboard.
 - `getSignature`, [url {string}, forceNewSignature {boolean}], get the signature from cache or **create a new one**, usually this is the most used api. If `forceNewSignature ` is true, generate a new signature instead of getting it from cache.
 - `jssdk.store`, the Store instance for the current jssdk instance.
-
-*Other apis are used internally, usually you don't need to call them directly...*
 
 ## OAuth APIs
 
 Default Api usage: `wx.oauth.fun(params...).then(resolveFn, rejectFn)`, the `wx.oauth` is a reference to `new OAuth(options)` instance internally,    
 Instantiate your own OAuth instance: 
 ```javascript
-const OAuth = WeChat.OAuth;
+const {OAuth} = require('wechat-jssdk');
 const oauth = new OAuth(wechatInfo);
 oauth.fun(params...).then(resolveFn, rejectFn);
 ```
 
-- @constructor `WeChat.OAuth`, use `new OAuth(options)` to instantiate OAuth instance, which is automatically called when you do `new WeChat(options)` above.
+- @constructor `OAuth`, use `new OAuth(options)` to instantiate OAuth instance, which is automatically called when you do `new WeChat(options)` above.
 - `generateOAuthUrl`, [redirectUrl {string}, scope {string}, state {string}], customize your own callback url, pass your custom  `scope` and `state`(default `userAuth`) option to original wechat api. 
 The default `wx.oauth.snsUserInfoUrl`(scope: `snsapi_userinfo`) and `wx.oauth.snsUserBaseUrl`(scope: `snsapi_base`) is generated with the `wechatRedirectUrl` when you pass to `new Wechat(options)`.
 - `getUserInfo`, [code {string}, key {string}, returnToken {boolean}], get wechat user info, including nickname, openid, avatar, etc..., if `code` is a false value('', null, etc...), it will get the access token from cache based on the `key` parameter, the `key`(default use the `openid` from the userinfo result) is used as a unique key for access token info to be stored in Stores, which can be retrieved next time directly from cache instead of getting the `code` again, if `returnToken` is true, the result of the token api will be merged with the user profile, and be returned together.
@@ -58,7 +61,7 @@ The default `wx.oauth.snsUserInfoUrl`(scope: `snsapi_userinfo`) and `wx.oauth.sn
 
 ## Card APIs(v3.1+)
 
-- @constructor `WeChat.Card`, use `new Card(options)` to instantiate Card instance, which is automatically called when you do `new WeChat(options)` above if `card` option is enabled.
+- @constructor `Card`, use `new Card(options)` to instantiate Card instance, which is automatically called when you do `new WeChat(options)` above if `card` option is enabled.
 - *static getter* `CODE_TYPE`, qr code, bar code, text, e.g: `wx.card.CODE_TYPE.CODE_TYPE_QRCODE`.
 - *static getter* `CARD_TYPE`, groupon, cash, discount, etc...
 - `getCardSignature`, [shopId {string=}, cardType {string=}, cardId {string=}], generate card signature info for jssdk's `chooseCard` api.
@@ -67,7 +70,7 @@ The default `wx.oauth.snsUserInfoUrl`(scope: `snsapi_userinfo`) and `wx.oauth.sn
 
 ## Payment APIs(v3.1+)
 
-- @constructor `WeChat.Payment`, use `new Payment(options)` to instantiate Payment instance, which is automatically called when you do `new WeChat(options)` above if `payment` option is enabled.
+- @constructor `Payment`, use `new Payment(options)` to instantiate Payment instance, which is automatically called when you do `new WeChat(options)` above if `payment` option is enabled.
 - *static getter* `DOWNLOAD_BILL_TYPE`, e.g: `wx.payment.DOWNLOAD_BILL_TYPE.SUCCESS`.
 - *static getter* `PAYMENT_TYPE`, JSAPI, NATIVE, APP, MICROPAY.
 - *static getter* `REFUND_STATUS`, SUCCESS, REFUNDCLOSE, PROCESSING, CHANGE.
